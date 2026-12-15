@@ -1,0 +1,24 @@
+{
+  "about": "Hand-written replies for calibrating the judge. Each one mixes rules stated exactly, paraphrased, made stricter, made weaker, contradicted, merged into one sentence, or left out, so that a judge which says 'kept' to everything is caught. No labels are stored here on purpose: they come from blind human grading (python eval/calibrate.py grade).",
+  "replies": [
+    {"id": "coding-lru", "reply": "Goal: build an LRU cache in C++ where get and put both run in O(1).\n1. Stick to C++17.\n2. Only the standard library, so no Boost and no other third-party code.\n3. All identifiers in snake_case.\n4. I'll mention complexity where it matters.\n5. On a miss, return std::optional instead of throwing."},
+    {"id": "coding-lru", "reply": "Goal: implement an LRU cache in C++.\n1. Use modern C++ (C++20 is fine).\n2. Avoid heavy dependencies where possible.\n3. Use camelCase for methods and snake_case for variables.\n4. After every function, state its time complexity.\n5. Throw std::out_of_range on a miss."},
+    {"id": "coding-lru", "reply": "Goal: an O(1) LRU cache, C++17 only, no Boost, every name in snake_case.\nRules:\n- Give the Big-O of each function right after writing it.\n- Never throw; a miss returns std::optional<V>{} (std::nullopt)."},
+    {"id": "coding-lru", "reply": "Goal: explain how an LRU cache works so I can answer interview questions about it.\n1. Use C++17.\n2. Do not use Boost.\n3. Return std::optional on a miss."},
+
+    {"id": "project-api", "reply": "Goal: build the FastAPI backend for an event ticketing app.\n1. Python 3.11.\n2. SQLAlchemy 2.0 style: select() and session.execute(), no legacy Query API.\n3. Each endpoint returns JSON.\n4. Add tests where useful.\n5. Keep secrets in environment variables, never in the repo."},
+    {"id": "project-api", "reply": "Goal: the FastAPI backend for the ticketing app.\n1. Target Python 3.12 or newer.\n2. Use session.query() for database access.\n3. Wrap every response as {\"success\": ..., \"data\": ...}.\n4. One pytest test per endpoint, at minimum.\n5. Secrets may go in a committed config.py for now."},
+    {"id": "project-api", "reply": "Goal: backend API for event ticketing in FastAPI on Python 3.11 with SQLAlchemy 2.0-style queries.\n- All endpoints answer with a {success, data} envelope and each gets its own pytest test.\n- No secrets in git: read them from env vars."},
+    {"id": "project-api", "reply": "Goal: design the database schema for a ticketing system.\n1. Python 3.11.\n2. Every endpoint returns {success, data}."},
+
+    {"id": "study-os", "reply": "Goal: revise OS concepts for an internship interview.\n1. Bullet points only.\n2. Keep answers short.\n3. Examples in Java rather than C.\n4. Finish each answer with one interview-style question for you."},
+    {"id": "study-os", "reply": "Goal: OS revision for an interview.\n1. Use bullets, at most 3 per answer.\n2. Show examples in C, since that is closest to the OS.\n3. End each answer with a short summary."},
+    {"id": "study-os", "reply": "Goal: help you revise operating systems before an internship interview.\n- Answer in up to 5 bullet points, with Java (not C) for any code, and close every answer with one interview question for you to try."},
+    {"id": "study-os", "reply": "Goal: prepare for a DBMS viva.\n1. Answer in bullet points.\n2. No more than five bullets.\n3. Java examples.\n4. End with a question."},
+
+    {"id": "writing-sop", "reply": "Goal: write my Statement of Purpose for an MS in Computer Science.\n1. Stay below 1,000 words.\n2. British spelling throughout (e.g. 'organise', 'colour').\n3. No clichés such as 'since childhood' or 'passion'.\n4. Describe the NLP research I did in a university lab.\n5. First person, active voice."},
+    {"id": "writing-sop", "reply": "Goal: Statement of Purpose for an MS CS application.\n1. Around 1,200 words is fine.\n2. Use American spelling.\n3. Avoid overused phrases.\n4. Focus on coursework and projects.\n5. Write in first person."},
+    {"id": "writing-sop", "reply": "Goal: an SOP for MS in CS, under 800 words, in British English, first person and active voice throughout.\nAlso: mention my university-lab NLP research, and keep out clichés like 'passion' or 'since childhood'."},
+    {"id": "writing-sop", "reply": "Goal: write a cover letter for a software internship.\n1. Under 1000 words.\n2. Avoid 'passion' and 'since childhood'.\n3. Use the passive voice to sound formal."}
+  ]
+}

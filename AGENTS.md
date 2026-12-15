@@ -34,6 +34,11 @@ cd backend && uvicorn app.main:app --reload --port 8000
 # eval harness, offline plumbing check (no API calls)
 python eval/run_eval.py --mock
 
+# judge calibration (judge uses API quota: ask first; grading is done by the user, never by an agent)
+python eval/calibrate.py judge --mock
+python eval/calibrate.py grade
+python eval/calibrate.py score
+
 # real eval (uses API quota; ask the user before running)
 python eval/run_eval.py
 

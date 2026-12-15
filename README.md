@@ -46,6 +46,25 @@ Same accuracy as pasting the full chat with **65% fewer tokens**; more reliable 
 are short, so the full transcript still fits; the gap is expected to grow on long chats. Help wanted: see
 [Contributing](CONTRIBUTING.md#most-wanted). Reproduce with `python eval/run_eval.py`.
 
+### Can the judge be trusted?
+
+The table above is only as good as the LLM judge that scores it, so the judge is checked against a person.
+`eval/calibrate.py` shows every judge verdict to a human grader **blind** (the judge's answer is hidden,
+order is shuffled, grading can be paused and resumed), then reports agreement, **Cohen's kappa** with a
+bootstrap 95% interval, and the judge's **precision and recall at catching dropped rules**, with every
+disagreement listed for review.
+
+Benchmark replies are too easy for this on their own: almost every reply keeps all rules or drops all of
+them. So there is also a **challenge set** of 16 hand-written replies that mix paraphrased, stricter, weaker,
+contradicted, merged and missing rules, plus a few wrong goals.
+
+```bash
+python eval/run_eval.py          # judge verdicts on the benchmark
+python eval/calibrate.py judge   # judge verdicts on the challenge set (16 judge calls)
+python eval/calibrate.py grade   # grade them yourself
+python eval/calibrate.py score   # writes eval/calibration/calibration.md
+```
+
 ## How it works
 
 ```
@@ -119,6 +138,7 @@ happens. For web chats, the extension is more reliable.
 ```bash
 cd backend && python -m pytest -q        # no network, no keys
 python eval/run_eval.py --mock           # harness check, offline
+python eval/calibrate.py judge --mock    # calibration harness check, offline
 python eval/run_eval.py                  # real run, uses your API quota
 python scripts/e2e_cli.py                # CLI end to end, backend running, ~10 LLM calls
 ```

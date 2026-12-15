@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Judge calibration: `eval/calibrate.py` collects blind human grades for every judge verdict and reports
+  agreement, Cohen's kappa (bootstrap 95% interval), and precision and recall at catching dropped rules,
+  with each disagreement listed.
+- Challenge set of 16 hand-written replies mixing paraphrased, stricter, weaker, contradicted and missing
+  rules, so the judge is tested on more than all-kept or all-dropped replies.
+- CI runs the calibration harness offline.
+
 ## 0.2.0 (2026-11-24)
 
 - Redesigned extension popup: Capture → Build → Check progress rail, a From → To route with a baton that
